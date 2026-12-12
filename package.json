@@ -1,0 +1,25 @@
+{
+  "name": "qizlar-online-dokon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Qizlar Online Do'kon — ayollar uchun onlayn do'kon (o'quv loyiha)",
+  "main": "backend/server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "db:init": "node database/init.js",
+    "admin:create": "node database/create-admin.js",
+    "check": "node scripts/check-syntax.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1"
+  }
+}
