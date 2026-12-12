@@ -1,173 +1,84 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Qizlar Online Do'kon</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      background: #f6f7f9;
-      color: #1f2937;
-    }
-    header {
-      background: #ffffff;
-      border-bottom: 1px solid #e5e7eb;
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-    }
-    .logo {
-      font-size: 20px;
-      font-weight: bold;
-      color: #db2777;
-    }
-    .cart-box {
-      background: #fdf2f8;
-      border: 1px solid #fbcfe8;
-      color: #9d174d;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: bold;
-    }
-    .container {
-      max-width: 1000px;
-      margin: 24px auto;
-      padding: 0 16px;
-    }
-    .filters {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-    .filter-btn {
-      padding: 8px 14px;
-      border: 1px solid #d1d5db;
-      background: #ffffff;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .filter-btn.active {
-      background: #db2777;
-      color: #ffffff;
-      border-color: #db2777;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .category {
-      font-size: 12px;
-      color: #6b7280;
-      text-transform: uppercase;
-    }
-    .title {
-      font-size: 17px;
-      margin: 8px 0 6px;
-    }
-    .price {
-      font-weight: bold;
-      color: #111827;
-      margin-bottom: 14px;
-    }
-    .add-btn {
-      background: #111827;
-      color: #ffffff;
-      border: none;
-      padding: 10px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .add-btn:hover {
-      background: #374151;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qizlar Online Do'kon — ayollar uchun nafis tanlov</title>
+  <meta name="description" content="Ayollar uchun kiyim, sumka, poyabzal, kosmetika va taqinchoqlar onlayn do'koni (o'quv loyiha).">
+  <meta name="theme-color" content="#c24d78">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="module" src="/assets/js/pages/home.js"></script>
 </head>
 <body>
-  <header>
-    <div class="logo">Qizlar Online Do'kon</div>
-    <div class="cart-box">
-      Savatcha: <span id="cart-count">0</span> ta | <span id="cart-total">0</span> so'm
-    </div>
-  </header>
+  <div id="app-header"></div>
 
-  <main class="container">
-    <div class="filters">
-      <button class="filter-btn active" onclick="filterProducts('all', this)">Hammasi</button>
-      <button class="filter-btn" onclick="filterProducts('kiyim', this)">Kiyim</button>
-      <button class="filter-btn" onclick="filterProducts('aksessuar', this)">Aksessuar</button>
-    </div>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">✿ Yangi mavsum kolleksiyasi</span>
+          <h1>Har kuni <em>nafis</em> va o'ziga ishongan bo'ling</h1>
+          <p class="hero-text">Kiyimlar, sumkalar, poyabzallar, kosmetika va taqinchoqlar — qulay narxlarda, tez yetkazib berish bilan.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/catalog">Xarid qilish</a>
+            <a class="btn btn-outline" href="#popular">Mashhur mahsulotlar</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong data-stat="products">—</strong><span>mahsulot</span></div>
+            <div><strong data-stat="categories">—</strong><span>kategoriya</span></div>
+            <div><strong>24/7</strong><span>onlayn buyurtma</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img class="hero-img" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="Xarid paketlari bilan qiz" width="460" height="575" fetchpriority="high">
+          <div class="hero-card">
+            <span class="dot" aria-hidden="true">♥</span>
+            <span>Bepul yetkazish<small>500 000 so'mdan yuqori xaridga</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <div class="grid" id="product-list"></div>
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Kategoriyalar</h2>
+            <p>O'zingizga yoqqan bo'limni tanlang</p>
+          </div>
+          <a class="btn btn-ghost" href="/catalog">Barchasi →</a>
+        </div>
+        <div class="category-grid" id="categories" aria-busy="true"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="popular">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Mashhur mahsulotlar</h2>
+            <p>Mijozlarimiz eng ko'p tanlayotganlar</p>
+          </div>
+          <a class="btn btn-ghost" href="/catalog?sort=popular">Ko'proq ko'rish →</a>
+        </div>
+        <div class="product-grid" id="popular-products" aria-busy="true"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container features reveal">
+        <div class="feature"><span class="f-icon" aria-hidden="true">🚚</span><div><strong>Tez yetkazish</strong><span>Toshkent bo'ylab 1–2 kunda</span></div></div>
+        <div class="feature"><span class="f-icon" aria-hidden="true">💳</span><div><strong>Qulay to'lov</strong><span>Qabul qilganda naqd yoki karta</span></div></div>
+        <div class="feature"><span class="f-icon" aria-hidden="true">↺</span><div><strong>Oson qaytarish</strong><span>14 kun ichida almashtirish</span></div></div>
+        <div class="feature"><span class="f-icon" aria-hidden="true">✿</span><div><strong>Sifat kafolati</strong><span>Har bir mahsulot tekshiriladi</span></div></div>
+      </div>
+    </section>
   </main>
 
-  <script>
-    const products = [
-      { id: 1, name: "Klassik ko'ylak", category: "kiyim", price: 185000 },
-      { id: 2, name: "Kardigan", category: "kiyim", price: 140000 },
-      { id: 3, name: "Yelkaga osma sumka", category: "aksessuar", price: 120000 },
-      { id: 4, name: "Minimalist kamar", category: "aksessuar", price: 65000 }
-    ];
-
-    let cartCount = 0;
-    let cartTotal = 0;
-
-    function renderProducts(list) {
-      const container = document.getElementById("product-list");
-      container.innerHTML = "";
-
-      list.forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = 
-          <div>
-            <div class="category">${item.category}</div>
-            <h3 class="title">${item.name}</h3>
-            <div class="price">${item.price.toLocaleString("uz-UZ")} so'm</div>
-          </div>
-          <button class="add-btn" onclick="addToCart(${item.price})">Savatchaga qo'shish</button>
-        ;
-        container.appendChild(card);
-      });
-    }
-
-    function addToCart(price) {
-      cartCount += 1;
-      cartTotal += price;
-      document.getElementById("cart-count").textContent = cartCount;
-      document.getElementById("cart-total").textContent = cartTotal.toLocaleString("uz-UZ");
-    }
-    function filterProducts(category, btn) {
-      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      if (category === "all") {
-        renderProducts(products);
-      } else {
-        const filtered = products.filter((p) => p.category === category);
-        renderProducts(filtered);
-      }
-    }
-
-    renderProducts(products);
-  </script>
+  <div id="app-footer"></div>
 </body>
 </html>

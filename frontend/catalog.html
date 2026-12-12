@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katalog — Qizlar Online Do'kon</title>
+  <meta name="description" content="Barcha mahsulotlar: kategoriya, narx bo'yicha filtr va qidiruv.">
+  <meta name="theme-color" content="#c24d78">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="module" src="/assets/js/pages/catalog.js"></script>
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main class="container">
+    <div class="page-head">
+      <div class="breadcrumbs"><a href="/">Bosh sahifa</a> / Katalog</div>
+      <h1 id="catalog-title">Katalog</h1>
+    </div>
+
+    <div class="catalog-layout">
+      <aside class="filters" id="filters" aria-label="Filtrlar">
+        <div class="filter-group">
+          <h3>Kategoriya</h3>
+          <ul class="cat-list" id="cat-list"></ul>
+        </div>
+        <form class="filter-group" id="price-form">
+          <h3>Narx (so'm)</h3>
+          <div class="price-inputs">
+            <label class="visually-hidden" for="min-price">Eng kam narx</label>
+            <input class="input" id="min-price" name="min_price" type="number" min="0" step="1000" placeholder="dan" inputmode="numeric">
+            <label class="visually-hidden" for="max-price">Eng ko'p narx</label>
+            <input class="input" id="max-price" name="max_price" type="number" min="0" step="1000" placeholder="gacha" inputmode="numeric">
+          </div>
+          <button class="btn btn-outline btn-sm btn-block" type="submit">Qo'llash</button>
+        </form>
+        <div class="filter-group">
+          <button class="btn btn-ghost btn-block" type="button" id="reset-filters">Filtrlarni tozalash</button>
+        </div>
+      </aside>
+
+      <section aria-live="polite">
+        <div class="catalog-toolbar">
+          <div class="result-count" id="result-count">Yuklanmoqda...</div>
+          <button class="btn btn-outline btn-sm filter-toggle" type="button" id="filter-toggle" aria-controls="filters" aria-expanded="false">Filtrlar</button>
+          <div>
+            <label class="visually-hidden" for="sort">Saralash</label>
+            <select class="select" id="sort">
+              <option value="new">Avval yangilari</option>
+              <option value="popular">Mashhurlari</option>
+              <option value="price_asc">Arzonidan qimmatiga</option>
+              <option value="price_desc">Qimmatidan arzoniga</option>
+              <option value="name">Nomi bo'yicha (A–Z)</option>
+            </select>
+          </div>
+        </div>
+        <div id="active-search"></div>
+        <div class="product-grid" id="products"></div>
+        <nav class="pagination" id="pagination" aria-label="Sahifalar"></nav>
+      </section>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+</body>
+</html>
