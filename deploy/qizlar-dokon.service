@@ -1,0 +1,52 @@
+# systemd unit SHABLONI — Qizlar Online Do'kon
+#
+# O'rnatish (qiymatlarni o'zingiznikiga almashtiring):
+#   APP_DIR   — loyiha papkasi, masalan /opt/APP_NAME
+#   APP_USER  — ilova ishlaydigan alohida tizim foydalanuvchisi (root EMAS)
+#   ENV_FILE  — maxfiy sozlamalar fayli (chmod 600, egasi APP_USER)
+#
+#   sudo cp deploy/qizlar-dokon.service /etc/systemd/system/qizlar-dokon.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now qizlar-dokon
+
+[Unit]
+Description=Qizlar Online Do'kon (Node.js + Express)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=APP_USER
+Group=APP_USER
+WorkingDirectory=APP_DIR
+EnvironmentFile=ENV_FILE
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+ExecStart=/usr/bin/node APP_DIR/backend/server.js
+
+# SIGTERM yuborilganda ilova joriy so'rovlarni tugatib, o'zi to'xtaydi
+KillSignal=SIGTERM
+TimeoutStopSec=15
+Restart=on-failure
+RestartSec=3
+
+# Xavfsizlik cheklovlari (ilova faqat o'qiydi, diskka yozmaydi)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=APP_DIR
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=true
+RestrictSUIDSGID=true
+MemoryMax=512M
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=qizlar-dokon
+
+[Install]
+WantedBy=multi-user.target
