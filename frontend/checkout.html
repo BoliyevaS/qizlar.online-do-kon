@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buyurtmani rasmiylashtirish — Qizlar Online Do'kon</title>
+  <meta name="theme-color" content="#c24d78">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="module" src="/assets/js/pages/checkout.js"></script>
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main class="container">
+    <div class="page-head">
+      <div class="breadcrumbs"><a href="/">Bosh sahifa</a> / <a href="/cart">Savatcha</a> / Rasmiylashtirish</div>
+      <h1>Buyurtmani rasmiylashtirish</h1>
+    </div>
+
+    <div id="checkout-root">
+      <div class="cart-layout">
+        <form class="form-card" id="checkout-form" novalidate>
+          <div class="notice" role="note">
+            <span aria-hidden="true">⚠</span>
+            <span>Bu o'quv/demo loyiha — haqiqiy shaxsiy ma'lumot kiritmang. Buyurtma haqiqatda yetkazilmaydi.</span>
+          </div>
+          <div class="form-grid">
+            <div class="field" data-field="customer_name">
+              <label for="customer_name">Ism va familiya *</label>
+              <input class="input" id="customer_name" name="customer_name" type="text" maxlength="100" autocomplete="name" required placeholder="Masalan: Malika Karimova">
+              <span class="error-text"></span>
+            </div>
+            <div class="field" data-field="phone">
+              <label for="phone">Telefon raqami *</label>
+              <input class="input" id="phone" name="phone" type="tel" maxlength="19" autocomplete="tel" required placeholder="+998 90 123 45 67" inputmode="tel">
+              <span class="hint">Format: +998 XX XXX XX XX</span>
+              <span class="error-text"></span>
+            </div>
+            <div class="field full" data-field="address">
+              <label for="address">Yetkazib berish manzili *</label>
+              <input class="input" id="address" name="address" type="text" maxlength="300" autocomplete="street-address" required placeholder="Shahar, tuman, ko'cha, uy">
+              <span class="error-text"></span>
+            </div>
+            <div class="field full" data-field="note">
+              <label for="note">Izoh (ixtiyoriy)</label>
+              <textarea class="textarea" id="note" name="note" maxlength="500" placeholder="Masalan: qo'ng'iroq qilib keling"></textarea>
+              <span class="error-text"></span>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="submit-order">Buyurtmani tasdiqlash</button>
+        </form>
+
+        <aside class="summary" id="summary" aria-live="polite"></aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+</body>
+</html>
